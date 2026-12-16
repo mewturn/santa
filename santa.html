@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Talking Santa Claus</title>
+<meta name="claude:search" content="An animated cartoon of Santa Claus in a red hat with a white beard, standing in the snow beside a snowman and a stack of presents, with snow falling and a flying sleigh pulled by two red-nosed reindeer. Two buttons make Santa speak, and his mouth, beard and waving arms animate while he talks. Christmas greeting, interactive illustration.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* single-theme page: navy night sky, snow white bar, Santa red; layout: one centered 600px column */
+:root{--sky:#0d1b38;--snow:#e8f0fb;--ink:#14284b;--red:#c8102e;--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html,body{margin:0;min-height:100%;background:var(--sky);color-scheme:dark}
+body{display:flex;justify-content:center;font-family:var(--font)}
+.stage{width:100%;max-width:600px;display:flex;flex-direction:column}
+svg{display:block;width:100%;height:auto}
+.bar{background:var(--snow);padding:20px 16px 24px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.say{min-height:44px;padding:0 22px;border:0;border-radius:22px;font:600 17px var(--font);cursor:pointer;color:#ffffff}
+.say:hover{filter:brightness(1.12)}
+.say:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#say-ho{background:var(--red)}
+#say-zh{background:var(--ink)}
+.status{min-height:20px;font:15px var(--font);color:var(--ink);text-align:center}
+
+.mouth{transform-box:fill-box;transform-origin:50% 25%;transform:scale(1.35,0.4);opacity:0}
+.talking .mouth{opacity:1;animation:hoho 2.6s ease-in-out infinite}
+.talking .smile{opacity:0}
+@keyframes hoho{
+0%,6%{transform:scale(1.35,0.4)}
+14%{transform:scale(0.8,2)}
+22%{transform:scale(1.35,0.4)}
+30%{transform:scale(0.8,2)}
+38%{transform:scale(1.35,0.4)}
+46%{transform:scale(0.8,2)}
+56%,100%{transform:scale(1.35,0.4)}
+}
+.beard{transform-box:fill-box;transform-origin:50% 15%}
+.talking .beard{animation:beardbounce 2.6s ease-in-out infinite}
+@keyframes beardbounce{
+0%,6%{transform:scale(1,1)}
+14%{transform:scale(0.97,1.07)}
+22%{transform:scale(1,1)}
+30%{transform:scale(0.97,1.07)}
+38%{transform:scale(1,1)}
+46%{transform:scale(0.97,1.07)}
+56%,100%{transform:scale(1,1)}
+}
+.fly{animation:fly 5s ease-in-out infinite}
+@keyframes fly{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.flake{animation:snowfall 9s linear infinite}
+@keyframes snowfall{0%{transform:translate(0,-20px)}100%{transform:translate(26px,740px)}}
+.arm{transform-box:fill-box;transform-origin:50% 12%}
+.armL{transform:rotate(8deg)}
+.armR{transform:rotate(-8deg)}
+.talking .armL{animation:waveL 2.6s ease-in-out infinite}
+.talking .armR{animation:waveR 2.6s ease-in-out infinite}
+@keyframes waveL{
+0%,6%{transform:rotate(8deg)}
+14%{transform:rotate(125deg)}
+22%{transform:rotate(95deg)}
+30%{transform:rotate(130deg)}
+38%{transform:rotate(95deg)}
+46%{transform:rotate(125deg)}
+60%,100%{transform:rotate(8deg)}
+}
+@keyframes waveR{
+0%,10%{transform:rotate(-8deg)}
+18%{transform:rotate(-120deg)}
+26%{transform:rotate(-95deg)}
+34%{transform:rotate(-128deg)}
+42%{transform:rotate(-95deg)}
+50%{transform:rotate(-122deg)}
+64%,100%{transform:rotate(-8deg)}
+}
+.eye{transform-box:fill-box;transform-origin:50% 50%;animation:blink 3.9s ease-in-out infinite}
+@keyframes blink{
+0%,42%,50%,100%{transform:scaleY(1)}
+46%{transform:scaleY(0.08)}
+86%{transform:scaleY(1)}
+89%{transform:scaleY(0.08)}
+92%{transform:scaleY(1)}
+}
+@media (prefers-reduced-motion: reduce){.talking .mouth,.talking .beard,.talking .armL,.talking .armR,.eye,.fly{animation:none}.flake{display:none}}
+</style>
+</head>
+<body>
+<main class="stage">
+<svg id="santa" viewBox="0 0 600 700" role="img" aria-label="Illustration of Santa Claus in a red hat and coat with a white beard, standing in the snow beside a snowman and a stack of presents, under a starry sky with a flying sleigh">
+<defs>
+<clipPath id="coatClip"><path d="M110 700 C110 540 180 470 300 470 C420 470 490 540 490 700 Z"></path></clipPath>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1b38"></stop><stop offset="1" stop-color="#27457d"></stop></linearGradient>
+</defs>
+<rect width="600" height="700" fill="url(#sky)"></rect>
+<g fill="#ffffff">
+<circle cx="60" cy="70" r="2.5"></circle><circle cx="130" cy="140" r="1.8"></circle><circle cx="520" cy="60" r="2.5"></circle>
+<circle cx="560" cy="170" r="1.8"></circle><circle cx="90" cy="250" r="1.8"></circle><circle cx="510" cy="290" r="2"></circle>
+<circle cx="40" cy="380" r="2"></circle><circle cx="575" cy="400" r="1.8"></circle><circle cx="240" cy="40" r="1.8"></circle>
+<circle cx="400" cy="30" r="2"></circle><circle cx="30" cy="180" r="1.5"></circle><circle cx="470" cy="120" r="1.5"></circle>
+</g>
+<g fill="#ffffff" opacity="0.85">
+<circle cx="80" cy="320" r="5"></circle><circle cx="540" cy="230" r="5"></circle><circle cx="60" cy="520" r="4"></circle>
+<circle cx="555" cy="500" r="5"></circle><circle cx="100" cy="440" r="3"></circle><circle cx="500" cy="420" r="3"></circle>
+</g>
+<g fill="#ffffff" opacity="0.9">
+<circle class="flake" cx="20" cy="0" r="3" style="animation-duration:9s;animation-delay:-1s"></circle>
+<circle class="flake" cx="55" cy="0" r="2" style="animation-duration:12s;animation-delay:-7s"></circle>
+<circle class="flake" cx="90" cy="0" r="4" style="animation-duration:8s;animation-delay:-4s"></circle>
+<circle class="flake" cx="135" cy="0" r="2.5" style="animation-duration:11s;animation-delay:-9s"></circle>
+<circle class="flake" cx="170" cy="0" r="3" style="animation-duration:10s;animation-delay:-2s"></circle>
+<circle class="flake" cx="215" cy="0" r="2" style="animation-duration:13s;animation-delay:-6s"></circle>
+<circle class="flake" cx="250" cy="0" r="3.5" style="animation-duration:8.5s;animation-delay:-3s"></circle>
+<circle class="flake" cx="290" cy="0" r="2" style="animation-duration:12s;animation-delay:-10s"></circle>
+<circle class="flake" cx="330" cy="0" r="3" style="animation-duration:9.5s;animation-delay:-5s"></circle>
+<circle class="flake" cx="370" cy="0" r="4" style="animation-duration:7.5s;animation-delay:-2s"></circle>
+<circle class="flake" cx="410" cy="0" r="2.5" style="animation-duration:11s;animation-delay:-8s"></circle>
+<circle class="flake" cx="450" cy="0" r="3" style="animation-duration:10s;animation-delay:-4s"></circle>
+<circle class="flake" cx="490" cy="0" r="2" style="animation-duration:13s;animation-delay:-11s"></circle>
+<circle class="flake" cx="530" cy="0" r="3.5" style="animation-duration:8s;animation-delay:-6s"></circle>
+<circle class="flake" cx="570" cy="0" r="2.5" style="animation-duration:12s;animation-delay:-1s"></circle>
+<circle class="flake" cx="40" cy="0" r="2" style="animation-duration:14s;animation-delay:-12s"></circle>
+<circle class="flake" cx="200" cy="0" r="4" style="animation-duration:9s;animation-delay:-7s"></circle>
+<circle class="flake" cx="470" cy="0" r="3" style="animation-duration:10.5s;animation-delay:-9s"></circle>
+<circle class="flake" cx="310" cy="0" r="2.5" style="animation-duration:14s;animation-delay:-3s"></circle>
+<circle class="flake" cx="110" cy="0" r="2" style="animation-duration:11.5s;animation-delay:-5s"></circle>
+</g>
+<g class="fly"><g transform="translate(8 52) rotate(-10) scale(1.45)">
+<path d="M-4 54 L74 54 Q86 54 84 44" fill="none" stroke="#e5b73b" stroke-width="3" stroke-linecap="round"></path>
+<path d="M16 46 L16 54 M56 46 L56 54" stroke="#e5b73b" stroke-width="3"></path>
+<ellipse cx="24" cy="15" rx="16" ry="11" fill="#8b5a2b"></ellipse><circle cx="24" cy="5" r="3" fill="#e5b73b"></circle>
+<path d="M0 22 L70 22 Q74 22 72 30 Q68 44 50 46 L16 46 Q2 46 0 30 Z" fill="#c8102e" stroke="#8f0b21" stroke-width="2"></path>
+<path d="M6 30 Q36 36 66 30" fill="none" stroke="#e5b73b" stroke-width="2"></path>
+<path d="M72 34 L88 34 M124 34 L140 31" stroke="#e5b73b" stroke-width="1.5"></path>
+<g transform="translate(106 34)"><ellipse cx="0" cy="0" rx="18" ry="9" fill="#8a5a3b"></ellipse><circle cx="-18" cy="-2" r="3" fill="#ffffff"></circle><circle cx="20" cy="-9" r="8" fill="#8a5a3b"></circle><ellipse cx="15" cy="-17" rx="2.2" ry="4.5" transform="rotate(-30 15 -17)" fill="#6b4528"></ellipse><path d="M18 -15 L16 -27 M17 -22 L12 -25 M22 -15 L26 -27 M24 -22 L29 -24" fill="none" stroke="#5a3a22" stroke-width="2" stroke-linecap="round"></path><ellipse cx="27" cy="-6" rx="5" ry="4" fill="#a67450"></ellipse><circle cx="30" cy="-7" r="3.4" fill="#ff2a2a" stroke="#b00f0f" stroke-width="0.8"></circle><circle cx="29" cy="-8.2" r="0.9" fill="#ffffff"></circle><circle cx="22.5" cy="-11.5" r="2.8" fill="#ffffff"></circle><circle cx="23.4" cy="-11.5" r="1.5" fill="#1b1b1f"></circle><path d="M-12 7 L-19 17 M-6 8 L-9 19 M8 8 L17 15 M13 7 L25 11" fill="none" stroke="#6b4528" stroke-width="3" stroke-linecap="round"></path></g>
+<g transform="translate(158 30)"><ellipse cx="0" cy="0" rx="18" ry="9" fill="#8a5a3b"></ellipse><circle cx="-18" cy="-2" r="3" fill="#ffffff"></circle><circle cx="20" cy="-9" r="8" fill="#8a5a3b"></circle><ellipse cx="15" cy="-17" rx="2.2" ry="4.5" transform="rotate(-30 15 -17)" fill="#6b4528"></ellipse><path d="M18 -15 L16 -27 M17 -22 L12 -25 M22 -15 L26 -27 M24 -22 L29 -24" fill="none" stroke="#5a3a22" stroke-width="2" stroke-linecap="round"></path><ellipse cx="27" cy="-6" rx="5" ry="4" fill="#a67450"></ellipse><circle cx="30" cy="-7" r="3.4" fill="#ff2a2a" stroke="#b00f0f" stroke-width="0.8"></circle><circle cx="29" cy="-8.2" r="0.9" fill="#ffffff"></circle><circle cx="22.5" cy="-11.5" r="2.8" fill="#ffffff"></circle><circle cx="23.4" cy="-11.5" r="1.5" fill="#1b1b1f"></circle><path d="M-12 7 L-21 14 M-6 8 L-4 19 M8 8 L20 12 M13 7 L27 8" fill="none" stroke="#6b4528" stroke-width="3" stroke-linecap="round"></path></g>
+</g></g>
+<ellipse cx="300" cy="720" rx="420" ry="90" fill="#e8f0fb"></ellipse>
+<g class="snowman">
+<path d="M512 572 L488 556 M498 562 L492 548 M578 572 L598 552" fill="none" stroke="#6b4528" stroke-width="3" stroke-linecap="round"></path>
+<circle cx="545" cy="640" r="44" fill="#ffffff" stroke="#cfd9ea" stroke-width="2"></circle>
+<circle cx="545" cy="580" r="34" fill="#ffffff" stroke="#cfd9ea" stroke-width="2"></circle>
+<circle cx="545" cy="522" r="27" fill="#ffffff" stroke="#cfd9ea" stroke-width="2"></circle>
+<g fill="#1b1b1f"><circle cx="536" cy="515" r="3"></circle><circle cx="554" cy="515" r="3"></circle><circle cx="545" cy="603" r="3"></circle><circle cx="545" cy="590" r="3"></circle><circle cx="545" cy="577" r="3"></circle><circle cx="545" cy="627" r="3"></circle><circle cx="533" cy="530" r="1.8"></circle><circle cx="538" cy="534" r="1.8"></circle><circle cx="545" cy="536" r="1.8"></circle><circle cx="552" cy="534" r="1.8"></circle><circle cx="557" cy="530" r="1.8"></circle></g>
+<path d="M545 521 L572 526 L545 530 Z" fill="#f28c28"></path>
+<rect x="518" y="541" width="54" height="11" rx="5" fill="#c8102e"></rect><rect x="556" y="546" width="11" height="30" rx="4" fill="#c8102e"></rect>
+<rect x="518" y="493" width="54" height="6" rx="2" fill="#1b1b1f"></rect><rect x="526" y="466" width="38" height="29" rx="3" fill="#1b1b1f"></rect><rect x="526" y="484" width="38" height="7" fill="#c8102e"></rect>
+</g>
+<g class="presents">
+<rect x="12" y="632" width="100" height="54" rx="3" fill="#e0303f" stroke="#9b1020" stroke-width="2"></rect>
+<rect x="56" y="632" width="12" height="54" fill="#f7d560"></rect><rect x="12" y="653" width="100" height="12" fill="#f7d560"></rect>
+<ellipse cx="53" cy="659" rx="9" ry="5" transform="rotate(-25 53 659)" fill="#f7d560" stroke="#c79a0a" stroke-width="1.5"></ellipse><ellipse cx="71" cy="659" rx="9" ry="5" transform="rotate(25 71 659)" fill="#f7d560" stroke="#c79a0a" stroke-width="1.5"></ellipse><circle cx="62" cy="659" r="4" fill="#f7d560" stroke="#c79a0a" stroke-width="1.5"></circle>
+<rect x="26" y="584" width="70" height="48" rx="3" fill="#2f9e57" stroke="#1d6b3a" stroke-width="2"></rect>
+<rect x="55" y="584" width="12" height="48" fill="#e0303f"></rect><rect x="26" y="602" width="70" height="11" fill="#e0303f"></rect>
+<ellipse cx="52" cy="607" rx="8" ry="4.5" transform="rotate(-25 52 607)" fill="#e0303f" stroke="#9b1020" stroke-width="1.5"></ellipse><ellipse cx="70" cy="607" rx="8" ry="4.5" transform="rotate(25 70 607)" fill="#e0303f" stroke="#9b1020" stroke-width="1.5"></ellipse><circle cx="61" cy="607" r="3.8" fill="#e0303f" stroke="#9b1020" stroke-width="1.5"></circle>
+<rect x="40" y="544" width="42" height="40" rx="3" fill="#f6c928" stroke="#c79a0a" stroke-width="2"></rect>
+<rect x="55" y="544" width="12" height="40" fill="#2f9e57"></rect><rect x="40" y="558" width="42" height="10" fill="#2f9e57"></rect>
+<ellipse cx="52" cy="541" rx="9" ry="5" transform="rotate(-25 52 541)" fill="#2f9e57" stroke="#1d6b3a" stroke-width="1.5"></ellipse><ellipse cx="70" cy="541" rx="9" ry="5" transform="rotate(25 70 541)" fill="#2f9e57" stroke="#1d6b3a" stroke-width="1.5"></ellipse><circle cx="61" cy="543" r="4" fill="#2f9e57" stroke="#1d6b3a" stroke-width="1.5"></circle>
+</g>
+<path d="M110 700 C110 540 180 470 300 470 C420 470 490 540 490 700 Z" fill="#c8102e"></path>
+<g clip-path="url(#coatClip)">
+<rect x="100" y="612" width="400" height="52" fill="#1b1b1f"></rect>
+<rect x="278" y="480" width="44" height="230" fill="#ffffff"></rect>
+<rect x="100" y="686" width="400" height="30" fill="#ffffff"></rect>
+</g>
+<rect x="266" y="604" width="68" height="68" rx="8" fill="#e5b73b"></rect>
+<rect x="280" y="618" width="40" height="40" rx="4" fill="#1b1b1f"></rect>
+<g class="arm armL"><rect x="150" y="505" width="44" height="110" rx="22" fill="#c8102e" stroke="#8f0b21" stroke-width="3"></rect><rect x="148" y="596" width="48" height="22" rx="10" fill="#ffffff" stroke="#d9dfe8" stroke-width="2"></rect><circle cx="172" cy="636" r="22" fill="#1b1b1f"></circle></g>
+<g class="arm armR"><rect x="406" y="505" width="44" height="110" rx="22" fill="#c8102e" stroke="#8f0b21" stroke-width="3"></rect><rect x="404" y="596" width="48" height="22" rx="10" fill="#ffffff" stroke="#d9dfe8" stroke-width="2"></rect><circle cx="428" cy="636" r="22" fill="#1b1b1f"></circle></g>
+<ellipse cx="300" cy="305" rx="118" ry="118" fill="#f1c4a0"></ellipse>
+<circle cx="228" cy="330" r="24" fill="#e57f84" opacity="0.55"></circle>
+<circle cx="372" cy="330" r="24" fill="#e57f84" opacity="0.55"></circle>
+<path class="beard" d="M172 305 C150 420 200 535 300 568 C400 535 450 420 428 305 C400 352 200 352 172 305 Z" fill="#ffffff" stroke="#d9dfe8" stroke-width="3"></path>
+<circle cx="300" cy="338" r="21" fill="#e68c78"></circle>
+<ellipse cx="258" cy="368" rx="46" ry="23" transform="rotate(-12 258 368)" fill="#ffffff" stroke="#d9dfe8" stroke-width="3"></ellipse>
+<ellipse cx="342" cy="368" rx="46" ry="23" transform="rotate(12 342 368)" fill="#ffffff" stroke="#d9dfe8" stroke-width="3"></ellipse>
+<ellipse class="mouth" cx="300" cy="396" rx="17" ry="10" fill="#9a2a35"></ellipse>
+<g class="smile"><path d="M270 389 Q300 428 330 389 Q300 398 270 389 Z" fill="#9a2a35" stroke="#9a2a35" stroke-width="4" stroke-linejoin="round"></path><path d="M286 405 Q300 414 314 405 Q300 399 286 405 Z" fill="#e57f84"></path></g>
+<g class="eye"><ellipse cx="256" cy="298" rx="9" ry="11" fill="#1b1b1f"></ellipse><circle cx="259" cy="294" r="3" fill="#ffffff"></circle></g>
+<g class="eye"><ellipse cx="344" cy="298" rx="9" ry="11" fill="#1b1b1f"></ellipse><circle cx="347" cy="294" r="3" fill="#ffffff"></circle></g>
+<ellipse cx="254" cy="268" rx="28" ry="10" transform="rotate(3 254 268)" fill="#ffffff" stroke="#d9dfe8" stroke-width="2"></ellipse>
+<ellipse cx="346" cy="268" rx="28" ry="10" transform="rotate(-3 346 268)" fill="#ffffff" stroke="#d9dfe8" stroke-width="2"></ellipse>
+<path d="M172 222 C172 112 244 56 326 58 C396 62 442 104 474 176 L434 222 Z" fill="#c8102e"></path>
+<rect x="150" y="204" width="300" height="52" rx="26" fill="#ffffff" stroke="#d9dfe8" stroke-width="3"></rect>
+<circle cx="474" cy="182" r="27" fill="#ffffff" stroke="#d9dfe8" stroke-width="3"></circle>
+</svg>
+<div class="bar">
+<div class="buttons">
+<button class="say" id="say-ho" type="button">Ho ho ho!</button>
+<button class="say" id="say-zh" type="button" lang="zh-TW">康睿聖誕快樂</button>
+</div>
+<div class="status" id="status" role="status">Press a button to hear Santa speak.</div>
+</div>
+</main>
+<script>
+(function () {
+  var IDLE = 'Press a button to hear Santa speak.';
+  var svg = document.getElementById('santa');
+  var statusEl = document.getElementById('status');
+  var timer = null;
+  var started = false;
+
+  /* Ask for the voice list early so it is ready by the first tap. */
+  if (window.speechSynthesis) {
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.onvoiceschanged = function () { window.speechSynthesis.getVoices(); };
+  }
+
+  function setStatus(msg) { statusEl.textContent = msg; }
+  function stop(msg) {
+    clearTimeout(timer);
+    svg.classList.remove('talking');
+    if (msg) setStatus(msg);
+  }
+
+  function speakNow(text, lang, prefix, rate, pitch) {
+    clearTimeout(timer);
+    svg.classList.add('talking');
+    setStatus('Speaking...');
+    timer = setTimeout(function () { stop(IDLE); }, 7000);
+    try {
+      var synth = window.speechSynthesis;
+      if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
+        setStatus('This browser cannot play speech, so Santa only mimes.');
+        return;
+      }
+      if (synth.speaking || synth.pending) synth.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = lang;
+      u.rate = rate;
+      u.pitch = pitch;
+      var cands = synth.getVoices().filter(function (v) {
+        return v.lang.replace('_', '-').toLowerCase().indexOf(prefix) === 0;
+      });
+      var oldMen = ['Grandpa', 'Reed', 'Rocko', 'Eddy', 'Fred', 'Albert', 'Daniel', 'Alex'];
+      var voice = null;
+      oldMen.forEach(function (n) {
+        voice = voice || cands.filter(function (v) { return v.name.indexOf(n) === 0; })[0];
+      });
+      voice = voice || cands[0];
+      if (voice) {
+        u.voice = voice;
+      } else if (prefix.indexOf('zh') === 0) {
+        setStatus('No Chinese voice found on this device, so the sound may be missing.');
+      }
+      u.onstart = function () { started = true; };
+      u.onend = function () { stop(IDLE); };
+      u.onerror = function (e) { stop('Speech error: ' + (e && e.error)); };
+      setTimeout(function () {
+        if (!started) stop('No sound started. Check your volume and that this tab is not muted, then press again.');
+      }, 2500);
+      synth.resume();
+      synth.speak(u);
+    } catch (err) {
+      setStatus('Speech is blocked here, so Santa only mimes.');
+    }
+  }
+
+  function speak(text, lang, prefix, rate, pitch) {
+    var synth = window.speechSynthesis;
+    clearTimeout(timer);
+    started = false;
+    svg.classList.add('talking');
+    setStatus('Speaking...');
+    timer = setTimeout(function () { stop(IDLE); }, 9000);
+    /* Speak right now, inside the tap. Safari and iPad block speech started later. */
+    speakNow(text, lang, prefix, rate, pitch);
+  }
+
+  document.getElementById('say-ho').addEventListener('click', function () {
+    speak('Ho ho ho! Merry Christmas!', 'en-US', 'en', 0.7, 0.3);
+  });
+  document.getElementById('say-zh').addEventListener('click', function () {
+    speak('康睿聖誕快樂', 'zh-TW', 'zh-tw', 0.7, 0.4);
+  });
+})();
+</script>
+</body>
+</html>
